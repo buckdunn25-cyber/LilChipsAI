@@ -18,7 +18,7 @@
 
 <h2>Lil Chips AI</h2>
 
-<input type="text" id="inputBox" placeholder="Ask or teach..." style="width:70%;">
+<input type="text" id="inputBox" placeholder="Ask or Teach..." style="width:70%;">
 <button onclick="run()">Enter</button>
 <p id="output"></p>
 
@@ -39,7 +39,7 @@ if ('serviceWorker' in navigator) {
 
 <h2>Lil Chips AI</h2>
 
-<input type="text" id="inputBox" placeholder="Ask or teach..." style="width:70%;">
+<input type="text" id="inputBox" placeholder="Ask or Teach..." style="width:70%;">
 <button onclick="run()">Enter</button>
 <button id="micBtn" onclick="startListening()">🎤 Speak</button>
 
@@ -270,14 +270,14 @@ function detectIntent(input){
 function handleTeach(input){
     const parts = input.split(" ");
 
-    if(parts[0] !== "teach") return null;
+    if(parts[0] !== "Teach") return null;
 
     const subject = parts[1];
     const category = parts[2];
     const data = parts.slice(3).join(" ");
 
     if(!subject || !category || !data){
-        return "Usage: teach [subject] [info/use/opinion] [text]";
+        return "Usage: Teach [subject] [info/use/opinion] [text]";
     }
 
     if(!knowledge[subject]){
