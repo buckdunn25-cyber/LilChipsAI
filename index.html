@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Lil Chips AI</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- iOS specific -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Optional: favicon or app icon -->
+  <link rel="icon" href="icon.png" type="image/png">
+</head>
+<body>
+
+<h2>Lil Chips AI</h2>
+
+<input type="text" id="inputBox" placeholder="Ask or teach..." style="width:70%;">
+<button onclick="run()">Enter</button>
+<p id="output"></p>
+
+<!-- Your existing scripts -->
+<script src="main.js"></script>
+
+<!-- Optional service worker registration -->
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .then(() => console.log('Service Worker Registered'));
+}
+</script>
+
+</body>
+</html>
+<body>
+
+<h2>Lil Chips AI</h2>
+
+<input type="text" id="inputBox" placeholder="Ask or teach..." style="width:70%;">
+<button onclick="run()">Enter</button>
+<button id="micBtn" onclick="startListening()">🎤 Speak</button>
+
+<p id="output"></p>
+
+<script>
+// ======================
+// 1️⃣ MASS SUBJECT LIST (easy to expand)
+const baseSubjects = [
+"dog","cat","phone","pizza","math","robot","car","computer","game","school",
+"teacher","student","book","movie","music","food","water","house","city","country",
+"earth","space","sun","moon","star","ai","code","program","app","website",
+"table","chair","keyboard","mouse","screen","camera","video","photo","internet","wifi",
+"money","job","business","company","store","sport","soccer","basketball","football","baseball",
+"science","biology","chemistry","physics","history","language","english","spanish","french","german",
+"art","drawing","painting","design","animation","friend","family","person","human","kid",
+"time","day","night","year","week",
+
+// --- EXTENDED ---
+"tree","flower","grass","river","ocean","mountain","cloud","rain","storm","wind",
+"fire","ice","metal","wood","stone","sand","desert","forest","jungle","island",
+"lion","tiger","bear","wolf","fox","eagle","hawk","shark","whale","dolphin",
+"apple","banana","orange","grape","melon","berry","lemon","lime","peach","pear",
+"carrot","potato","onion","tomato","lettuce","cucumber","pepper","corn","rice","bread",
+"milk","cheese","butter","egg","meat","chicken","beef","pork","fish","soup",
+"cake","cookie","candy","chocolate","icecream","pie","donut","snack","meal","drink",
+"coffee","tea","juice","soda","watermelon","smoothie","energy","power","force","speed",
+"motion","gravity","mass","weight","heat","cold","light","dark","shadow","mirror",
+"glass","plastic","paper","cloth","fabric","leather","rubber","tool","hammer","wrench",
+"screwdriver","drill","saw","knife","blade","gear","engine","motor","battery","wire",
+"cable","circuit","chip","processor","memory","storage","server","cloudsystem","network",
+"signal","input","output","process","data","value","number","count","amount","total",
+"sum","difference","product","division","equation","formula","graph","chart","tabledata",
+"analysis","result","answer","question","problem","solution","idea","thought","dream",
+"memory","mind","brain","logic","reason","emotion","feeling","happy","sad","angry",
+"fear","love","hate","joy","stress","calm","focus","attention","energyboost","sleep",
+"rest","wake","morning","evening","afternoon","midnight","clock","alarm","calendar",
+"schedule","plan","goal","task","mission","challenge","level","rank","score","win",
+"lose","draw","match","player","team","coach","referee","stadium","field","court",
+"ball","goalpost","net","track","race","speedrun","strategy","skill","practice",
+"training","exercise","fitness","health","body","muscle","bone","skin","hair",
+"eye","ear","nose","mouth","hand","foot","arm","leg","heart","lung",
+"brainpart","nerve","blood","cell","dna","gene","organ","systembody","immune",
+"disease","virus","bacteria","medicine","doctor","nurse","hospital","clinic","treatment",
+"cure","sciencefield","biologylab","chemistrylab","physicslab","experiment","research",
+"discovery","invention","technology","innovation","future","past","present","timeline",
+"historyevent","war","battle","peace","treaty","government","law","rule","policy",
+"leader","president","king","queen","knight","warrior","soldier","hero","villain",
+"monster","dragon","alien","spaceship","rocket","satellite","planet","galaxy","universe",
+"blackhole","nebula","asteroid","comet","orbit","gravityfield","cosmos","dimension",
+"portal","magic","spell","wizard","witch","sword","shield","armor","helmet",
+"castle","tower","bridge","road","highway","street","cityblock","building","skyscraper",
+"apartment","room","door","window","floor","ceiling","roof","basement","garage",
+"kitchen","bathroom","bedroom","office","desk","chairseat","lamp","lightbulb",
+"fan","heater","airconditioner","fridge","oven","microwave","dishwasher","sink",
+"toilet","shower","bathtub","mirrorbath","closet","drawer","shelf","storagebox",
+"bag","backpack","pocket","wallet","key","lock","security","camera","alarm",
+"password","username","account","profile","settings","option","feature","update",
+"version","release","download","upload","install","run","execute","compile",
+"debug","error","bug","fix","patch","script","function","variable","constant",
+"array","object","class","method","loop","condition","boolean","string","numbertype",
+"framework","library","enginecode","frontend","backend","database","api","request",
+"response","serverhost","client","browser","tab","windowui","button","inputfield",
+"textbox","dropdown","checkbox","slider","menu","navigation","layout","grid",
+"flexbox","style","theme","colorpalette","font","textstyle","heading","paragraph",
+"link","image","icon","animationui","transition","effect","hover","click","scroll",
+"drag","drop","touch","gesture","voice","speech","recognition","aiassistant",
+"chatbot","machinelearning","neuralnetwork","dataset","trainingdata","prediction",
+"classification","regression","model","algorithm","optimization","performance",
+"latency","speedtest","benchmark","hardware","software","systemos","windows",
+"mac","linux","android","ios","device","phonecase","charger","cableusb",
+"bluetooth","speaker","headphones","earbuds","microphone","cameraweb","lens",
+"tripod","flash","videoedit","photoedit","filter","effectvideo","render",
+"export","import","format","resolution","quality","fps","frame","pixel",
+"screenres","display","monitor","tv","console","controller","keyboardrgb",
+"mousepad","gamingchair","stream","record","broadcast","platform","youtube",
+"twitch","discord","chat","message","notification","alert","email","inbox",
+"spam","attachment","file","folder","directory","path","drive","storagecloud",
+"backup","restore","sync","share","permission","access","admin","userrole",
+"guest","visitor","member","community","forum","thread","post","comment",
+"like","dislike","reaction","emoji","sticker","gif","meme","trend",
+"viral","content","creator","influencer","audience","viewer","subscriber",
+"follower","engagement","analytics","insight","metric","growth","reach",
+"impression","clickrate","conversion","ads","marketing","brand","product",
+"service","customer","client","support","feedback","review","rating",
+"scorecard","survey","poll","vote","election","campaign","strategyplan",
+"budget","finance","investment","stock","crypto","market","trade",
+"exchange","profit","lossmoney","revenue","expense","income","salary",
+"tax","bank","accountbank","loan","credit","debit","card","cash",
+"payment","transaction","receipt","invoice","order","shipping","delivery",
+"package","tracking","warehouse","inventory","supply","demand","logistics",
+"transport","vehicle","truck","busvehicle","trainrail","planejet","boatship",
+"submarine","bikecycle","scooter","skateboard","hoverboard","drone",
+"robotai","automation","factory","machine","production","assembly",
+"qualitycheck","inspection","maintenance","repair","servicecenter",
+"supportdesk","helpdesk","faq","guide","tutorial","lesson","course",
+"classroom","homework","assignment","test","quiz","exam","grade",
+"scoretest","certificate","degree","education","learning","knowledge",
+"skillset","experience","career","jobrole","position","promotion",
+"interview","resume","portfolio","project","tasklist","workflow",
+"processflow","pipeline","systemdesign","architecture","pattern",
+"structure","frameworksys","module","component","element","unit",
+"instance","objectmodel","interface","integration","deployment",
+"releasecycle","updatepatch","versioning","changelog","roadmap",
+"milestone","deadline","scheduleplan","timelineproj","calendarapp"
+];
+
+// ======================
+// 2️⃣ Default Knowledge (starter ones only)
+const defaultKnowledge = {
+    dog: {
+        info: "A dog is a domesticated animal.",
+        use: "Dogs are used as pets and helpers.",
+        opinion: "Dogs are awesome."
+    },
+    pizza: {
+        info: "Pizza is a popular food.",
+        use: "Eaten as a meal.",
+        opinion: "Pizza is delicious"
+    }
+};
+
+// ======================
+// 3️⃣ Load knowledge
+let knowledge = JSON.parse(localStorage.getItem("knowledge")) || defaultKnowledge;
+
+// ======================
+// 4️⃣ Auto-add subjects with empty data
+for(const subject of baseSubjects){
+    if(!knowledge[subject]){
+        knowledge[subject] = {};
+    }
+}
+
+// ======================
+// 5️⃣ Save updated structure
+localStorage.setItem("knowledge", JSON.stringify(knowledge));
+
+// ======================
+// 6️⃣ Get subjects dynamically
+function getSubjects(){
+    return Object.keys(knowledge);
+}
+
+// ======================
+// 7️⃣ MASSIVE INTENT KEYWORDS
+const intents = {
+    info: [
+        "what is","what are","what does","what do",
+        "who is","who are","define","definition",
+        "explain","tell me","tell","describe",
+        "meaning","information","info","about",
+        "what kind","what type","what exactly",
+        "give me info","details","what is a","what is an"
+    ],
+
+    use: [
+        "used for","what is it for","what does it do",
+        "how is it used","why use","purpose",
+        "function","help with","do with",
+        "what can it do","how do you use",
+        "what is the use","why is it used",
+        "what is it used for","use","used","for"
+    ],
+
+    opinion: [
+        "do you think","do you like","what do you think",
+        "is it good","is it bad","is it cool",
+        "is it useful","is it worth it",
+        "think","feel","like",
+        "cool","good","bad","awesome","terrible",
+        "favorite","best","worst","rate",
+        "opinion","is it nice","do you enjoy",
+        "would you recommend","is it fun"
+    ]
+};
+
+const intentPriority = ["opinion","use","info"];
+
+// ======================
+// 8️⃣ Normalize
+function normalize(text){
+    return text.toLowerCase();
+}
+
+// ======================
+// 9️⃣ Subject detection
+function detectSubject(input){
+    const words = normalize(input).split(/\s+/);
+    const subjects = getSubjects();
+
+    for(const subject of subjects){
+        for(const word of words){
+            if(word === subject || word === subject + "s"){
+                return subject;
+            }
+        }
+    }
+    return null;
+}
+
+// ======================
+// 🔟 Intent detection
+function detectIntent(input){
+    const text = normalize(input);
+    let found = [];
+
+    for(const intent in intents){
+        const sorted = intents[intent].slice().sort((a,b)=>b.length - a.length);
+
+        for(const keyword of sorted){
+            if(text.includes(keyword)){
+                found.push(intent);
+                break;
+            }
+        }
+    }
+
+    for(const p of intentPriority){
+        if(found.includes(p)) return p;
+    }
+
+    return "info";
+}
+
+// ======================
+// 1️⃣1️⃣ Teach system
+function handleTeach(input){
+    const parts = input.split(" ");
+
+    if(parts[0] !== "teach") return null;
+
+    const subject = parts[1];
+    const category = parts[2];
+    const data = parts.slice(3).join(" ");
+
+    if(!subject || !category || !data){
+        return "Usage: teach [subject] [info/use/opinion] [text]";
+    }
+
+    if(!knowledge[subject]){
+        knowledge[subject] = {};
+    }
+
+    knowledge[subject][category] = data;
+
+    localStorage.setItem("knowledge", JSON.stringify(knowledge));
+
+    return `Learned ${category} about ${subject} ✅`;
+}
+
+// ======================
+// 1️⃣2️⃣ Reset system
+function handleReset(input){
+    if(input.trim() === "4 8 15 16 23 42"){
+        localStorage.removeItem("knowledge");
+        location.reload();
+        return "Resetting...";
+    }
+    return null;
+}
+
+// ======================
+// 1️⃣3️⃣ Response
+function generateResponse(subject, intent){
+    if(!subject){
+        return "I don’t know what you're talking about 😅";
+    }
+
+    const data = knowledge[subject];
+
+    if(!data || !data[intent]){
+        return `I know about ${subject}, but not that part yet 👀`;
+    }
+
+    return data[intent];
+}
+
+function handleAddSubject(input){
+    const text = input.toLowerCase().trim();
+    const parts = text.split(/\s+/);
+
+    // 🔥 Detect BOTH "addsubject" and "add subject"
+    if(!(parts[0] === "addsubject" || (parts[0] === "add" && parts[1] === "subject"))){
+        return null;
+    }
+
+    // Get subject name depending on format
+    const subject = parts[0] === "addsubject"
+        ? parts[1]
+        : parts[2];
+
+    if(!subject){
+        return "Usage: add subject [name]";
+    }
+
+    if(!knowledge[subject]){
+        knowledge[subject] = {};
+        localStorage.setItem("knowledge", JSON.stringify(knowledge));
+        return `Added new subject: ${subject} ✅`;
+    }
+
+    return `${subject} already exists 👍`;
+}
+
+let recognition;
+let listening = false;
+
+function startListening(){
+    if(!('webkitSpeechRecognition' in window)){
+        alert("Use Chrome for voice 😅");
+        return;
+    }
+
+    // 🔴 If already listening → STOP
+    if(listening){
+        recognition.stop();
+        listening = false;
+        updateMicUI(false);
+        return;
+    }
+
+    // 🟢 Start listening
+    recognition = new webkitSpeechRecognition();
+    recognition.continuous = true; // 🔥 keeps listening
+    recognition.interimResults = false;
+    recognition.lang = "en-US";
+
+    recognition.onstart = () => {
+        listening = true;
+        updateMicUI(true);
+    };
+
+    recognition.onresult = (event) => {
+        const text = event.results[event.results.length - 1][0].transcript;
+
+        document.getElementById("inputBox").value = text;
+
+        run(); // 🔥 AUTO SEND every time you speak
+    };
+
+    recognition.onend = () => {
+        // 🔁 Auto-restart if still toggled ON
+        if(listening){
+            recognition.start();
+        }
+    };
+
+    recognition.start();
+}
+
+
+
+function speak(text){
+    // 🔇 pause mic while speaking
+    if(listening && recognition){
+        recognition.stop();
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+
+    speech.onend = () => {
+        // 🔁 resume listening after talking
+        if(listening && recognition){
+            recognition.start();
+        }
+    };
+
+    window.speechSynthesis.speak(speech);
+}
+
+function updateMicUI(isOn){
+    const btn = document.getElementById("micBtn");
+
+    if(isOn){
+        btn.innerText = "🛑 Stop Listening";
+        document.getElementById("output").innerText = "Listening... 🎤";
+    } else {
+        btn.innerText = "🎤 Speak";
+        document.getElementById("output").innerText = "Mic off";
+    }
+}
+
+
+
+// ======================
+// 1️⃣4️⃣ Main
+function run(){
+    const input = document.getElementById("inputBox").value;
+
+    const reset = handleReset(input);
+    if(reset){
+        document.getElementById("output").innerText = reset;
+        speak(reset);
+        return;
+    }
+
+    const add = handleAddSubject(input);
+    if(add){
+        document.getElementById("output").innerText = add;
+        speak(add);
+        return;
+    }
+
+    const teach = handleTeach(input);
+    if(teach){
+        document.getElementById("output").innerText = teach;
+        speak(teach);
+        return;
+    }
+
+    const subject = detectSubject(input);
+    const intent = detectIntent(input);
+
+    const response = generateResponse(subject, intent);
+
+    document.getElementById("output").innerText = response;
+
+    // 🔊 SPEAK IT
+    speak(response);
+
+    console.log({subject, intent});
+}
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log('Service Worker Registered'));
+  }
+</script>
+</body>
+</html>
